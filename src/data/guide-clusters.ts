@@ -1,3 +1,5 @@
+import { shotGlassCapacityArticleSlug } from "./article-products";
+
 export type GuideCluster = {
   slug: string;
   title: string;
@@ -101,6 +103,14 @@ const rackFitArticle: CategoryRelatedArticle = {
 };
 
 const categoryRelatedArticles: Record<string, CategoryRelatedArticle[]> = {
+  "glass-mugs": [{
+    href: "/blog/coffee-tea-glassware-buying-guide",
+    label: "Coffee and tea glassware buying guide",
+  }],
+  "shot-glass": [{
+    href: `/blog/${shotGlassCapacityArticleSlug}`,
+    label: "How to measure shot glass capacity and fill level",
+  }],
   "glass-tumblers": [rackFitArticle],
   "mason-jar-glasses": [rackFitArticle],
   "whiskey-decanter-set": [{

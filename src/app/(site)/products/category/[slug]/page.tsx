@@ -43,6 +43,7 @@ export default async function ProductCategoryPage({ params, searchParams }: Cate
   const buyingGuides = getClustersForCategory(category.slug);
   const relatedArticles = getRelatedArticlesForCategory(category.slug);
   const buyingContent = getCategoryBuyingContent(category.slug);
+  const heroIntroduction = buyingContent?.heroIntroduction ?? buyingContent?.introduction;
   const procurement = pagination.page === 1 ? getCategoryProcurementContent(category.slug, products) : null;
   const inquiryBrief = category.slug === "mason-jar-glasses" ? "mason-jar" : category.slug === "glass-tumblers" ? "glass-cups" : undefined;
 
@@ -65,7 +66,7 @@ export default async function ProductCategoryPage({ params, searchParams }: Cate
           <h1>{category.label}</h1>
           <span className={styles.rule} aria-hidden="true" />
           <p className={styles.heroDescription}>{category.productCount} {category.productCount === 1 ? "product" : "products"}{category.children.length ? ` across ${category.children.length} subcategories` : ""}.</p>
-          {buyingContent?.introduction && pagination.page === 1 && <p className={`${styles.heroDescription} ${productStyles.procurementIntroduction}`}>{buyingContent.introduction}</p>}
+          {heroIntroduction && pagination.page === 1 && <p className={`${styles.heroDescription} ${productStyles.procurementIntroduction}`}>{heroIntroduction}</p>}
         </div>
       </section>
 

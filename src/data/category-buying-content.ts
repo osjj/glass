@@ -1,5 +1,6 @@
 export type CategoryBuyingContent = {
   label: string;
+  heroIntroduction?: string;
   introduction?: string;
   purchasingSteps?: string[];
   models?: Array<{ sku: string; slug: string; dimensions?: string; packing?: string }>;
@@ -240,8 +241,6 @@ const categoryDefinitions: Record<string, CategoryDefinition> = {
   "foundation-bottles": { label: "foundation bottles", family: "cosmetic", focus: "fill capacity, neck, pump or cap and formula compatibility", useCase: "Liquid-makeup packaging ranges with defined dispensing requirements", comparison: "Review the assembled bottle and pump or cap against the intended fill and dispensing method.", inquiry: "Formula, fill volume, pump or cap and decoration requirements" },
   "glass-tumblers": { label: "glass cups and tumblers", family: "drinkware", focus: "capacity, rim shape, base proportions and packing", useCase: "Everyday beverage service across hospitality, retail and distribution programs", comparison: "Match the tumbler profile to the finished drink, including space for ice, garnish, milk or foam.", inquiry: "Target drink types and capacity range" },
   "engraved-glass-cups": { label: "engraved glass cups", family: "drinkware", focus: "engraved pattern, capacity, dimensions and surface finish", useCase: "Decorated drinkware collections where the molded or engraved pattern is part of the range", comparison: "Review pattern depth, repeat, clarity and undecorated areas on an approved sample.", inquiry: "Selected engraving or pattern reference" },
-  "shot-glass": { label: "shot glasses", family: "drinkware", focus: "serving volume, profile, base construction and decoration", useCase: "Bar, restaurant, event and promotional programs for small drink servings", comparison: "Check the intended pour against stated capacity, rim, base and height.", inquiry: "Intended serving volume and destination market", seoTitle: "Wholesale Shot Glasses | Sizes, Shapes & Custom Options" },
-  "glass-mugs": { label: "glass mugs", family: "mugs", focus: "capacity, handle clearance, shape and coordinated accessories", useCase: "Beverage programs that need handled glassware across several drink formats", comparison: "Decide whether the range needs matching saucers, lids or double-wall options before comparing individual models.", inquiry: "Required mug types and capacity range" },
   "glass-coffee-mugs": { label: "glass coffee mugs", family: "mugs", focus: "drink capacity, handle comfort, rim and heat-use requirements", useCase: "Café and hospitality coffee service planned around defined beverage sizes", comparison: "Allow for milk or foam when matching the listed capacity to the finished coffee serving.", inquiry: "Coffee style, finished serving size and quantity" },
   "glass-beer-mugs": { label: "glass beer mugs", family: "mugs", focus: "usable volume, handle, wall profile and base stability", useCase: "Pub, restaurant and event beer service", comparison: "Compare the stated capacity with the intended pour, head space and overall filled weight.", inquiry: "Beer serving size and required quantity per design" },
   "glass-cup-and-saucer": { label: "glass cup and saucer sets", family: "mugs", focus: "cup capacity, saucer fit, set composition and packing", useCase: "Coordinated tea and coffee presentation for hospitality or retail", comparison: "Confirm cup-to-saucer fit and the number of each component included in one set.", inquiry: "Cup capacity, saucer requirement and set quantity" },
@@ -325,6 +324,38 @@ const categoryBuyingContent = Object.fromEntries(
 ) as Record<string, CategoryBuyingContent>;
 
 Object.assign(categoryBuyingContent, {
+  "glass-mugs": {
+    label: "glass mugs",
+    seoTitle: "Wholesale Glass Mugs for Coffee, Tea & Beer",
+    seoDescription: "Browse glass coffee, tea and beer mugs, double-wall designs and cup-and-saucer sets. Compare serving capacity, handle clearance and carton packing.",
+    heroIntroduction: "Choose from coffee, tea and beer mugs, double-wall designs and cup-and-saucer sets. Start with the drink you serve, then check how the filled mug fits in the hand and on your tray.",
+    useCases: ["Coffee, tea and beer service"],
+    comparisonPoints: [
+      "Measure your usual serving in a sample, leaving room for milk, foam or a head of beer.",
+      "Check the space inside the handle and the full width including the handle against your tray or shelf.",
+      "For cup-and-saucer orders, confirm how the pieces are separated in transit and how many complete sets fit in a carton.",
+    ],
+    inquiryChecklist: [
+      "Mug reference, serving volume and quantity per model",
+      "Any matching saucer, logo or retail box, plus the delivery destination",
+    ],
+  },
+  "shot-glass": {
+    label: "shot glasses",
+    seoTitle: "Wholesale Shot Glasses | Sizes, Shapes & Custom Options",
+    seoDescription: "Compare short bar shots, tall souvenir glasses and mini shot mugs. Check the intended pour, artwork area and packing before requesting a wholesale quote.",
+    heroIntroduction: "Compare short bar glasses, tall souvenir glasses and handled mini mugs. Choose a shape for your pour, then check the space for artwork and the fit of carton dividers or gift boxes.",
+    useCases: ["Bar service, promotional orders and souvenir retail"],
+    comparisonPoints: [
+      "Measure the intended pour in a sample and record how far it sits below the rim.",
+      "Check the printable area on the chosen glass and approve the artwork at actual size.",
+      "Measure the widest point, including any handle, when sizing a divider or gift-box insert.",
+    ],
+    inquiryChecklist: [
+      "Model, serving volume in milliliters and quantity per design",
+      "Artwork, bulk or gift packing, and delivery destination",
+    ],
+  },
   "mason-jar-glasses": {
     label: "mason jar glasses",
     seoTitle: "Wholesale Mason Jar Glasses | Handles, Lids & Sizes",
@@ -368,7 +399,7 @@ Object.assign(categoryBuyingContent, {
   },
 } satisfies Record<string, CategoryBuyingContent>);
 
-export function getCategoryBuyingContent(slug: string) {
+export function getCategoryBuyingContent(slug: string): CategoryBuyingContent | null {
   if (slug === "glass-napkin-holders") return {
     label: "soda-lime glass napkin holders",
     seoTitle: "Wholesale Soda-Lime Glass Napkin Holders",
