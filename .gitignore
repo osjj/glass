@@ -39,6 +39,7 @@ yarn-error.log*
 # local data and uploads
 /.data/
 /uploads/
+/tmp/blog-cleanup/
 
 # vercel
 .vercel

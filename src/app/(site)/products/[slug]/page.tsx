@@ -18,7 +18,7 @@ import { ProductDetailGallery } from "@/components/site/product-detail-gallery";
 import { InquiryButton } from "@/components/site/inquiry-contact";
 import { getPublicCategories, getPublishedProductBySlug } from "@/lib/public-products";
 import {
-  buildProductPageStructuredData,
+  buildProductBreadcrumbStructuredData,
   getProductCategoryTrail,
 } from "@/lib/product-structured-data";
 import { getSiteUrl } from "@/lib/site-url";
@@ -75,7 +75,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/products/${product.slug}`;
   const categoryTrail = getProductCategoryTrail(product, publicCategories);
-  const structuredData = buildProductPageStructuredData(product, categoryTrail, siteUrl);
+  const breadcrumbData = buildProductBreadcrumbStructuredData(product, categoryTrail, siteUrl);
   const shareUrl = encodeURIComponent(canonicalUrl);
   const shareText = encodeURIComponent(product.name);
 
@@ -84,7 +84,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c"),
         }}
       />
       <section data-editorial-hero className={`${styles.hero} ${productStyles.detailHero}`}>

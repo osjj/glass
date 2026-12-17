@@ -14,6 +14,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/blog/why-cosmetic-brands-need-custom-glass-bottles",
+        destination: "/blog/why-glass-is-the-default-for-premium-skincare",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-glassware-is-made-from-sand-to-container",
+        destination: "/blog/oem-glassware-design-from-brief-to-shelf",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-to-find-the-right-glass-factory-in-china",
+        destination: "/blog/oem-glassware-design-from-brief-to-shelf",
+        permanent: true,
+      },
+      {
         source: "/case-studies/garbo-hotel-glassware-color-customization",
         destination: "/blog/hotel-glassware-guestrooms-lounges",
         permanent: true,

@@ -86,6 +86,31 @@ for (const slug of Object.values(oemArticleSlugs)) {
   }
 }
 
+test("spaced OEM headings support both initial insertion and repeat runs after cleanup", () => {
+  const slug = oemArticleSlugs.oem;
+  const original = JSON.stringify(fixture(slug));
+  const withSpaces = (content: string) => content
+    .replace("03Weight", "03 Weight")
+    .replace("07Compliance", "07 Compliance")
+    .replace("07Common", "07 Common");
+  const cleaned = withSpaces(patchOemArticleLinks(slug, original).content);
+  const fresh = patchOemArticleLinks(slug, withSpaces(original));
+  assert.equal(fresh.added, 3);
+  assert.equal(fresh.content, cleaned);
+  const repeat = patchOemArticleLinks(slug, cleaned);
+  assert.equal(repeat.added, 0);
+  assert.equal(repeat.content, cleaned);
+});
+
+for (const heading of ["03 Weight and hand feel", "07 Compliance and market", "07 Common Pitfalls and a Checklist"]) {
+  test(`refuses mixed spaced and unspaced OEM duplicates: ${heading}`, () => {
+    const slug = oemArticleSlugs.oem;
+    const document = JSON.parse(patchOemArticleLinks(slug, JSON.stringify(fixture(slug))).content);
+    document.blocks.push({ type: "header", data: { text: heading, level: 3 } });
+    assert.throws(() => patchOemArticleLinks(slug, JSON.stringify(document)), /Expected one insertion heading/);
+  });
+}
+
 test("rejects unsupported sources and content that is not existing EditorJS", () => {
   assert.throws(() => patchOemArticleLinks("another-post", JSON.stringify(fixture(oemArticleSlugs.spec))), /Unsupported OEM link source/);
   for (const content of ["not JSON", "{}", '{"blocks":[{"type":"paragraph"}]}']) {

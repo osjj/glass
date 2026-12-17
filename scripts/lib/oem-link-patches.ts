@@ -75,8 +75,11 @@ export function patchOemArticleLinks(slug: string, content: string) {
   const data = structuredClone(parsed);
   let added = 0;
   for (const addition of additions[slug]) {
+    // Count the original and corrected OEM headings together to reject ambiguous matches.
+    const spacedHeading = addition.beforeHeading.replace(/^(\d{2})(?=[A-Z])/, "$1 ");
     const headings = data.blocks.flatMap((block, index) =>
-      block.type === "header" && block.data.text === addition.beforeHeading ? [index] : [],
+      block.type === "header" && (block.data.text === addition.beforeHeading || block.data.text === spacedHeading)
+        ? [index] : [],
     );
     if (headings.length !== 1) {
       throw new Error(`Expected one insertion heading: ${slug} / ${addition.beforeHeading}`);
